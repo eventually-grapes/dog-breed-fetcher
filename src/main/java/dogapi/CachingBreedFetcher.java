@@ -15,6 +15,7 @@ import java.util.*;
 public class CachingBreedFetcher implements BreedFetcher {
     // TODO Task 2: Complete this class
     private int callsMade = 0;
+    private Map<String, List<String>> subBreeds = new HashMap<>();
     public CachingBreedFetcher(BreedFetcher fetcher) {
 
     }
@@ -22,7 +23,12 @@ public class CachingBreedFetcher implements BreedFetcher {
     @Override
     public List<String> getSubBreeds(String breed) {
         // return statement included so that the starter code can compile and run.
-        return new ArrayList<>();
+        if (!subBreeds.containsKey(breed)) {
+            DogApiBreedFetcher fetcher = new DogApiBreedFetcher();
+            subBreeds.put(breed, fetcher.getSubBreeds(breed));
+        }
+        callsMade++;
+        return getSubBreeds(breed);
     }
 
     public int getCallsMade() {
